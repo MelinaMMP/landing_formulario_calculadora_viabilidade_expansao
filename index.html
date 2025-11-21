@@ -1,0 +1,1152 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Viabilidade de Expansão Hispana | RedattoLAB</title>
+    <meta name="description" content="Descubra se seu negócio está pronto para captar clientes hispanos. Calcule investimento, ROI e viabilidade em 3 minutos.">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --azul-petroleo: #084d6e;
+            --azul-escuro: #0A1929;
+            --preto: #0A1929;
+            --dourado: #daa520;
+            --areia: #f5f5dc;
+            --verde-agua: #7dd3c0;
+            --cinza-medio: #2a2a2a;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, var(--azul-escuro) 0%, var(--azul-petroleo) 100%);
+            color: var(--areia);
+            line-height: 1.6;
+        }
+
+        /* Header Simples */
+        header {
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+            padding: 1.5rem 2rem;
+            border-bottom: 1px solid rgba(125, 211, 192, 0.2);
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo img {
+            height: 45px;
+            transition: transform 0.3s ease;
+        }
+
+        .logo img:hover {
+            transform: scale(1.05);
+        }
+
+        .back-link {
+            color: var(--verde-agua);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .back-link:hover {
+            color: var(--dourado);
+        }
+
+        /* Hero Section */
+        .hero {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .hero-content h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 4vw, 3rem);
+            color: var(--dourado);
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .hero-content .subheadline {
+            font-size: clamp(1rem, 2vw, 1.2rem);
+            color: var(--areia);
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+
+        .trust-badges {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+        }
+
+        .trust-badge {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+            color: var(--verde-agua);
+        }
+
+        .trust-badge i {
+            color: var(--dourado);
+        }
+
+        /* Mockup da Calculadora */
+        .mockup-container {
+            position: relative;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .mockup-browser {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(125, 211, 192, 0.3);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        }
+
+        .browser-bar {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 0.8rem 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            border-bottom: 1px solid rgba(125, 211, 192, 0.2);
+        }
+
+        .browser-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--dourado);
+        }
+
+        .browser-dot:nth-child(2) {
+            background: var(--verde-agua);
+        }
+
+        .browser-dot:nth-child(3) {
+            background: var(--areia);
+        }
+
+        .mockup-screen {
+            padding: 2rem;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+        }
+
+        .mockup-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .mockup-title {
+            font-size: 1.5rem;
+            color: var(--dourado);
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .mockup-subtitle {
+            font-size: 0.9rem;
+            color: #94a3b8;
+        }
+
+        .mockup-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .mockup-input {
+            background: rgba(15, 23, 42, 0.5);
+            border: 1px solid #475569;
+            border-radius: 0.5rem;
+            padding: 0.8rem;
+            color: #f1f5f9;
+            font-size: 0.85rem;
+        }
+
+        .mockup-button {
+            grid-column: 1 / -1;
+            background: linear-gradient(135deg, var(--dourado), #b8860b);
+            color: #000;
+            padding: 1rem;
+            border: none;
+            border-radius: 0.5rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .mockup-results {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .mockup-card {
+            background: rgba(51, 65, 85, 0.5);
+            padding: 1rem;
+            border-radius: 0.5rem;
+            border: 1px solid #475569;
+        }
+
+        .mockup-value {
+            font-size: 1.3rem;
+            color: var(--dourado);
+            font-weight: 700;
+            margin-top: 0.5rem;
+        }
+
+        .mockup-label {
+            font-size: 0.75rem;
+            color: #64748b;
+        }
+
+        /* Formulário de Captura */
+        .form-card {
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+            border: 2px solid var(--dourado);
+            border-radius: 20px;
+            padding: 2.5rem;
+            box-shadow: 0 20px 60px rgba(218, 165, 32, 0.3);
+        }
+
+        .form-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--dourado);
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .form-card p {
+            text-align: center;
+            color: var(--verde-agua);
+            margin-bottom: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            color: var(--verde-agua);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            background: rgba(15, 23, 42, 0.5);
+            border: 1px solid rgba(125, 211, 192, 0.3);
+            border-radius: 10px;
+            padding: 0.9rem;
+            color: var(--areia);
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--dourado);
+            box-shadow: 0 0 20px rgba(218, 165, 32, 0.2);
+        }
+
+        .submit-btn {
+            width: 100%;
+            background: linear-gradient(135deg, var(--dourado), #b8860b);
+            color: var(--preto);
+            padding: 1.2rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(218, 165, 32, 0.4);
+        }
+
+        .form-disclaimer {
+            text-align: center;
+            font-size: 0.8rem;
+            color: #64748b;
+            margin-top: 1rem;
+        }
+
+        /* Benefícios */
+        .benefits {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        .benefits h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 3vw, 2.5rem);
+            color: var(--dourado);
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .benefit-card {
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(125, 211, 192, 0.2);
+            border-radius: 15px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .benefit-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--dourado);
+            box-shadow: 0 15px 40px rgba(218, 165, 32, 0.3);
+        }
+
+        .benefit-icon {
+            font-size: 2.5rem;
+            color: var(--dourado);
+            margin-bottom: 1rem;
+        }
+
+        .benefit-card h3 {
+            font-size: 1.3rem;
+            color: var(--dourado);
+            margin-bottom: 0.8rem;
+        }
+
+        .benefit-card p {
+            color: var(--areia);
+            line-height: 1.7;
+        }
+
+        /* Para Quem É */
+        .target {
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+            padding: 4rem 2rem;
+        }
+
+        .target-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .target h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 3vw, 2.5rem);
+            color: var(--dourado);
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .target-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .target-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            padding: 1.5rem;
+            background: rgba(8, 77, 110, 0.2);
+            border-radius: 10px;
+            border-left: 3px solid var(--dourado);
+        }
+
+        .target-item i {
+            font-size: 2rem;
+            color: var(--dourado);
+            margin-top: 0.2rem;
+        }
+
+        .target-item h3 {
+            color: var(--verde-agua);
+            font-size: 1.1rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .target-item p {
+            color: var(--areia);
+            font-size: 0.9rem;
+        }
+
+        /* CTA Final */
+        .cta-final {
+            max-width: 800px;
+            margin: 4rem auto;
+            padding: 0 2rem;
+            text-align: center;
+        }
+
+        .cta-final h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.8rem, 3vw, 2.3rem);
+            color: var(--dourado);
+            margin-bottom: 1.5rem;
+        }
+
+        .cta-final p {
+            font-size: 1.1rem;
+            color: var(--areia);
+            margin-bottom: 2rem;
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(0, 0, 0, 0.5);
+            padding: 2rem;
+            text-align: center;
+            border-top: 1px solid rgba(125, 211, 192, 0.2);
+        }
+
+        footer p {
+            color: var(--areia);
+            font-size: 0.9rem;
+        }
+
+        /* Responsivo */
+        @media (max-width: 1024px) {
+            .hero {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .mockup-container {
+                order: -1; /* Mockup aparece primeiro em tablet */
+            }
+
+            .benefits-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            header {
+                padding: 1rem 1.5rem;
+            }
+
+            .logo img {
+                height: 35px;
+            }
+
+            .back-link {
+                font-size: 0.85rem;
+            }
+
+            .back-link span {
+                display: none; /* Esconde texto, mantém apenas ícone */
+            }
+
+            .hero {
+                padding: 2rem 1.5rem;
+            }
+
+            .hero-content h1 {
+                font-size: 1.8rem;
+            }
+
+            .trust-badges {
+                flex-direction: column;
+                gap: 0.8rem;
+            }
+
+            .form-card {
+                padding: 1.8rem 1.5rem;
+            }
+
+            .form-card h3 {
+                font-size: 1.5rem;
+            }
+
+            /* Mockup simplificado em mobile */
+            .mockup-screen {
+                padding: 1rem;
+            }
+
+            .mockup-form {
+                grid-template-columns: 1fr;
+                gap: 0.5rem;
+            }
+
+            .mockup-input {
+                padding: 0.6rem;
+                font-size: 0.75rem;
+            }
+
+            .mockup-button {
+                padding: 0.8rem;
+                font-size: 0.85rem;
+            }
+
+            .mockup-results {
+                grid-template-columns: 1fr 1fr;
+                gap: 0.5rem;
+            }
+
+            .mockup-card {
+                padding: 0.8rem;
+            }
+
+            .mockup-value {
+                font-size: 1rem;
+            }
+
+            .mockup-label {
+                font-size: 0.65rem;
+            }
+
+            .benefits {
+                padding: 3rem 1.5rem;
+            }
+
+            .benefits h2 {
+                font-size: 1.8rem;
+            }
+
+            .benefits-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .target {
+                padding: 3rem 1.5rem;
+            }
+
+            .target h2 {
+                font-size: 1.8rem;
+            }
+
+            .target-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .cta-final {
+                padding: 0 1.5rem;
+                margin: 3rem auto;
+            }
+
+            .cta-final h2 {
+                font-size: 1.6rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero {
+                padding: 1.5rem 1rem;
+            }
+
+            .hero-content h1 {
+                font-size: 1.5rem;
+                margin-bottom: 1rem;
+            }
+
+            .hero-content .subheadline {
+                font-size: 0.95rem;
+                margin-bottom: 1.5rem;
+            }
+
+            .trust-badge {
+                font-size: 0.8rem;
+            }
+
+            .form-card {
+                padding: 1.5rem 1rem;
+            }
+
+            .form-card h3 {
+                font-size: 1.3rem;
+            }
+
+            .form-card p {
+                font-size: 0.85rem;
+            }
+
+            .form-group label {
+                font-size: 0.85rem;
+            }
+
+            .form-group input,
+            .form-group select {
+                padding: 0.75rem;
+                font-size: 0.9rem;
+            }
+
+            .submit-btn {
+                padding: 1rem;
+                font-size: 1rem;
+            }
+
+            /* Mockup ainda mais compacto */
+            .browser-bar {
+                padding: 0.5rem 0.8rem;
+            }
+
+            .browser-dot {
+                width: 8px;
+                height: 8px;
+            }
+
+            .mockup-title {
+                font-size: 1.1rem;
+            }
+
+            .mockup-subtitle {
+                font-size: 0.75rem;
+            }
+
+            .mockup-results {
+                grid-template-columns: 1fr;
+            }
+
+            .benefit-card {
+                padding: 1.5rem;
+            }
+
+            .benefit-icon {
+                font-size: 2rem;
+            }
+
+            .benefit-card h3 {
+                font-size: 1.1rem;
+            }
+
+            .benefit-card p {
+                font-size: 0.9rem;
+            }
+
+            .target-item {
+                padding: 1rem;
+            }
+
+            .target-item i {
+                font-size: 1.5rem;
+            }
+
+            .target-item h3 {
+                font-size: 1rem;
+            }
+
+            .target-item p {
+                font-size: 0.85rem;
+            }
+
+            .cta-final h2 {
+                font-size: 1.4rem;
+            }
+
+            .cta-final p {
+                font-size: 1rem;
+            }
+
+            footer {
+                padding: 1.5rem 1rem;
+            }
+
+            footer p {
+                font-size: 0.8rem;
+            }
+        }
+
+        /* Landscape em mobile */
+        @media (max-width: 768px) and (orientation: landscape) {
+            .hero {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .mockup-container {
+                order: 0;
+            }
+        }
+
+        /* Success Message */
+        .success-message {
+            display: none;
+            background: rgba(16, 185, 129, 0.1);
+            border: 2px solid #10b981;
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            margin-top: 2rem;
+        }
+
+        .success-message.show {
+            display: block;
+            animation: slideDown 0.5s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .success-message i {
+            font-size: 3rem;
+            color: #10b981;
+            margin-bottom: 1rem;
+        }
+
+        .success-message h3 {
+            color: var(--dourado);
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .success-message p {
+            color: var(--areia);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-content">
+            <div class="logo">
+                <a href="index.html">
+                    <img src="https://i.ibb.co/jPWZ01JV/Redatto-LAB-400-x-150-px.png" alt="RedattoLAB">
+                </a>
+            </div>
+            <a href="index.html" class="back-link">
+                <i class="fas fa-arrow-left"></i>
+                Voltar ao site
+            </a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Descubra se seu negócio está pronto para expansão hispana</h1>
+            <p class="subheadline">
+                Calcule investimento necessário, ROI projetado e viabilidade de captar clientes hispanos em apenas 3 minutos. 100% gratuito.
+            </p>
+
+            <div class="trust-badges">
+                <div class="trust-badge">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Sem cadastro de cartão</span>
+                </div>
+                <div class="trust-badge">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Resultado instantâneo</span>
+                </div>
+                <div class="trust-badge">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Baseado em dados reais</span>
+                </div>
+            </div>
+
+            <!-- Formulário de Captura -->
+            <div class="form-card">
+                <h3>Acesse a calculadora grátis</h3>
+                <p>Preencha os dados abaixo e receba acesso imediato</p>
+
+                <form id="captureForm">
+                    <div class="form-group">
+                        <label for="name">Nome completo *</label>
+                        <input type="text" id="name" name="name" required placeholder="Seu nome">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">E-mail profissional *</label>
+                        <input type="email" id="email" name="email" required placeholder="seu@email.com">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="whatsapp">WhatsApp *</label>
+                        <input type="tel" id="whatsapp" name="whatsapp" required placeholder="(00) 00000-0000">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="company">Empresa</label>
+                        <input type="text" id="company" name="company" placeholder="Nome da sua empresa">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="segment">Segmento do seu negócio *</label>
+                        <select id="segment" name="segment" required>
+                            <option value="">Selecione...</option>
+                            <option value="advocacia">Advocacia de Imigração</option>
+                            <option value="clinica">Clínica de Estética/Cirurgia Plástica</option>
+                            <option value="infoprodutos">Infoprodutos/Educação</option>
+                            <option value="imoveis">Mercado Imobiliário</option>
+                            <option value="fintech">Fintech/Serviços Financeiros</option>
+                            <option value="consultoria">Consultoria Empresarial</option>
+                            <option value="tecnologia">Tecnologia/SaaS</option>
+                            <option value="outro">Outro</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="submit-btn">
+                        <i class="fas fa-calculator"></i>
+                        Acessar calculadora agora
+                    </button>
+
+                    <p class="form-disclaimer">
+                        Seus dados estão seguros. Não compartilhamos com terceiros.
+                    </p>
+                </form>
+
+                <div id="successMessage" class="success-message">
+                    <i class="fas fa-check-circle"></i>
+                    <h3>Acesso liberado!</h3>
+                    <p>Abrimos a calculadora em uma nova aba. Se não abriu automaticamente, <a href="https://calculadora-viabilidade-expans-o-hi.vercel.app/" target="_blank" style="color: var(--dourado); text-decoration: underline;">clique aqui</a>.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mockup da Calculadora -->
+        <div class="mockup-container">
+            <div class="mockup-browser">
+                <div class="browser-bar">
+                    <div class="browser-dot"></div>
+                    <div class="browser-dot"></div>
+                    <div class="browser-dot"></div>
+                </div>
+                <div class="mockup-screen">
+                    <div class="mockup-header">
+                        <div class="mockup-title">
+                            <i class="fas fa-calculator"></i>
+                            Calculadora de Viabilidade
+                        </div>
+                        <div class="mockup-subtitle">Expansão para Mercado Hispano</div>
+                    </div>
+
+                    <div class="mockup-form">
+                        <input type="text" class="mockup-input" placeholder="Faturamento mensal" value="R$ 150.000">
+                        <input type="text" class="mockup-input" placeholder="Ticket médio" value="R$ 5.000">
+                        <input type="text" class="mockup-input" placeholder="Margem (%)" value="70%">
+                        <input type="text" class="mockup-input" placeholder="Capital disponível" value="R$ 80.000">
+                        <select class="mockup-input">
+                            <option>Argentina</option>
+                        </select>
+                        <select class="mockup-input">
+                            <option>Infoprodutos</option>
+                        </select>
+                        <button class="mockup-button">
+                            <i class="fas fa-calculator"></i> Calcular Viabilidade
+                        </button>
+                    </div>
+
+                    <div class="mockup-results">
+                        <div class="mockup-card">
+                            <div class="mockup-label">Investimento Mínimo</div>
+                            <div class="mockup-value">R$ 62.040</div>
+                        </div>
+                        <div class="mockup-card">
+                            <div class="mockup-label">CAC Estimado</div>
+                            <div class="mockup-value">R$ 216</div>
+                        </div>
+                        <div class="mockup-card">
+                            <div class="mockup-label">Break-even</div>
+                            <div class="mockup-value">8 meses</div>
+                        </div>
+                        <div class="mockup-card">
+                            <div class="mockup-label">Veredicto</div>
+                            <div class="mockup-value" style="color: #10b981;">✓ VIÁVEL</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefícios -->
+    <section class="benefits">
+        <h2>O que a calculadora entrega</h2>
+        <div class="benefits-grid">
+            <div class="benefit-card">
+                <div class="benefit-icon">
+                    <i class="fas fa-dollar-sign"></i>
+                </div>
+                <h3>Investimento mínimo</h3>
+                <p>Valor exato necessário para setup inicial + 6 meses de operação no mercado hispano</p>
+            </div>
+
+            <div class="benefit-card">
+                <div class="benefit-icon">
+                    <i class="fas fa-bullseye"></i>
+                </div>
+                <h3>CAC viável por país</h3>
+                <p>Custo de aquisição estimado baseado em dados reais de 8 países hispanos</p>
+            </div>
+
+            <div class="benefit-card">
+                <div class="benefit-icon">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <h3>Budget marketing</h3>
+                <p>Recomendação de investimento em 3 níveis: teste, crescimento e escala</p>
+            </div>
+
+            <div class="benefit-card">
+                <div class="benefit-icon">
+                    <i class="fas fa-clock"></i>
+                </div>
+                <h3>Break-even projetado</h3>
+                <p>Quantos meses e clientes necessários para recuperar o investimento</p>
+            </div>
+
+            <div class="benefit-card">
+                <div class="benefit-icon">
+                    <i class="fas fa-exclamation-triangle"></i>
+                </div>
+                <h3>Análise de risco</h3>
+                <p>Avaliação automática considerando 5 fatores críticos de viabilidade</p>
+            </div>
+
+            <div class="benefit-card">
+                <div class="benefit-icon">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <h3>Veredicto final</h3>
+                <p>Recomendação clara: VIÁVEL, VIÁVEL COM RESSALVAS ou NÃO RECOMENDADO</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Para Quem É -->
+    <section class="target">
+        <div class="target-content">
+            <h2>Para quem é esta calculadora</h2>
+            <div class="target-grid">
+                <div class="target-item">
+                    <i class="fas fa-balance-scale"></i>
+                    <div>
+                        <h3>Advogados de imigração</h3>
+                        <p>Captação de hispanos interessados em cidadania europeia e vistos</p>
+                    </div>
+                </div>
+
+                <div class="target-item">
+                    <i class="fas fa-heartbeat"></i>
+                    <div>
+                        <h3>Clínicas de estética</h3>
+                        <p>Turismo médico de argentinos, uruguaios e chilenos</p>
+                    </div>
+                </div>
+
+                <div class="target-item">
+                    <i class="fas fa-home"></i>
+                    <div>
+                        <h3>Mercado imobiliário</h3>
+                        <p>Investidores hispanos em imóveis brasileiros</p>
+                    </div>
+                </div>
+
+                <div class="target-item">
+                    <i class="fas fa-laptop-code"></i>
+                    <div>
+                        <h3>SaaS e infoprodutos</h3>
+                        <p>Expansão para 400 milhões de hispanofalantes</p>
+                    </div>
+                </div>
+
+                <div class="target-item">
+                    <i class="fas fa-credit-card"></i>
+                    <div>
+                        <h3>Fintechs</h3>
+                        <p>Soluções financeiras cross-border para LATAM</p>
+                    </div>
+                </div>
+
+                <div class="target-item">
+                    <i class="fas fa-briefcase"></i>
+                    <div>
+                        <h3>Consultorias</h3>
+                        <p>Serviços B2B para empresas hispanas</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Final -->
+    <section class="cta-final">
+        <h2>Comece sua análise agora</h2>
+        <p>100% gratuito. Resultado em 3 minutos. Sem necessidade de cartão de crédito.</p>
+        <a href="#captureForm" class="submit-btn" style="max-width: 400px; margin: 0 auto; text-decoration: none;">
+            <i class="fas fa-arrow-up"></i>
+            Preencher formulário acima
+        </a>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2025 RedattoLAB. Todos os direitos reservados.</p>
+    </footer>
+
+    <script>
+        document.getElementById('captureForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            // Desabilitar botão para evitar múltiplos envios
+            const submitBtn = this.querySelector('.submit-btn');
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Enviando...';
+
+            // Coletar dados do formulário
+            const formData = new FormData();
+            formData.append('name', document.getElementById('name').value);
+            formData.append('email', document.getElementById('email').value);
+            formData.append('whatsapp', document.getElementById('whatsapp').value);
+            formData.append('company', document.getElementById('company').value);
+            formData.append('segment', document.getElementById('segment').value);
+            formData.append('material', 'Calculadora de Viabilidade');
+
+            // Enviar para Formspree
+            fetch('https://formspree.io/f/mldzyggy', {
+                method: 'POST',
+                body: formData,
+                headers: {
+                    'Accept': 'application/json'
+                }
+            })
+            .then(response => {
+                if (response.ok) {
+                    // Mostrar mensagem de sucesso
+                    document.getElementById('successMessage').classList.add('show');
+                    
+                    // Abrir calculadora em nova aba IMEDIATAMENTE
+                    window.open('https://calculadora-viabilidade-expans-o-hi.vercel.app/', '_blank');
+                    
+                    // Resetar formulário
+                    document.getElementById('captureForm').reset();
+                    
+                    // Esconder mensagem de sucesso após 5 segundos
+                    setTimeout(() => {
+                        document.getElementById('successMessage').classList.remove('show');
+                        submitBtn.disabled = false;
+                        submitBtn.innerHTML = '<i class="fas fa-calculator"></i> Acessar calculadora agora';
+                    }, 5000);
+                } else {
+                    throw new Error('Erro no envio');
+                }
+            })
+            .catch(error => {
+                console.error('Erro:', error);
+                alert('Ocorreu um erro ao enviar. Por favor, tente novamente.');
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = '<i class="fas fa-calculator"></i> Acessar calculadora agora';
+            });
+        });
+
+        // Scroll suave para o formulário
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'center'
+                    });
+                }
+            });
+        });
+
+        // Animação ao scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.benefit-card, .target-item').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+
+        // Máscara de telefone
+        const whatsappInput = document.getElementById('whatsapp');
+        whatsappInput.addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\D/g, '');
+            if (value.length > 11) value = value.slice(0, 11);
+            
+            if (value.length > 10) {
+                value = value.replace(/^(\d{2})(\d{5})(\d{4}).*/, '($1) $2-$3');
+            } else if (value.length > 6) {
+                value = value.replace(/^(\d{2})(\d{4})(\d{0,4}).*/, '($1) $2-$3');
+            } else if (value.length > 2) {
+                value = value.replace(/^(\d{2})(\d{0,5})/, '($1) $2');
+            } else {
+                value = value.replace(/^(\d*)/, '($1');
+            }
+            
+            e.target.value = value;
+        });
+    </script>
